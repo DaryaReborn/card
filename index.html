@@ -248,7 +248,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const $=q=>document.querySelector(q), modal=$('dialog'), body=$('#body'), notice=$('#notice')
 const help=$('.contact-help'),copyNumber=$('#copy-number')
 const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)
-if(!appleMobile)$("#save-contact").download="Darya-Popova.vcf"
+if(!appleMobile){
+ const cardLink=$('#save-contact')
+ cardLink.download='Darya-Popova.vcf'
+ cardLink.href='data:text/vcard;charset=utf-8;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOtCf0L7Qv9C+0LLQsDvQlNCw0YDRjNGPOzs7DQpGTjrQlNCw0YDRjNGPINCf0L7Qv9C+0LLQsA0KT1JHOtCh0LDQvNC+0LvQtdGCINCf0LvRjtGBDQpUSVRMRTrQkNCz0LXQvdGCINC/0L4g0L3QtdC00LLQuNC20LjQvNC+0YHRgtC4DQpURUw7VFlQRT1DRUxMOis3OTIyMTA1ODI4Nw0KVVJMOmh0dHBzOi8vdC5tZS9sZXByb3Nhcml1bW0NCkVORDpWQ0FSRA0K'
+}
 let helpTimer
 function hideHelp(){clearTimeout(helpTimer);help.hidden=true}
 $('#save-contact').addEventListener('click',()=>{
