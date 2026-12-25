@@ -247,6 +247,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 const $=q=>document.querySelector(q), modal=$('dialog'), body=$('#body'), notice=$('#notice')
 const help=$('.contact-help'),copyNumber=$('#copy-number')
+const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)
+if(!appleMobile)$("#save-contact").download="Darya-Popova.vcf"
 let helpTimer
 function hideHelp(){clearTimeout(helpTimer);help.hidden=true}
 $('#save-contact').addEventListener('click',()=>{
