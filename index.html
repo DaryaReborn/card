@@ -92,10 +92,6 @@ dialog{padding:27px 23px}h2{font-size:1.44rem}
 @media(max-width:385px){.screen{padding-left:15px;padding-right:15px}.brand{font-size:1.29rem}.tools{gap:8px}.phone{font-size:.84rem}.role{font-size:.82rem}.actions .action{font-size:.84rem}.actions .action svg{display:none}}
 @media(max-height:760px) and (max-width:860px){.screen{padding-top:11px;padding-bottom:11px;gap:11px}main{row-gap:10px}.photo{height:clamp(124px,19.5svh,148px)}.service{min-height:44px}.actions .action{min-height:46px}.intro{line-height:1.3}.role{margin-top:6px}.place{margin-top:3px}.social{width:23px;height:23px}}
 
-.contact-help{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;box-shadow:0 6px 35px #0e234630;border:1px solid var(--line);border-radius:18px;padding:17px 48px 14px 18px;font-size:.95rem;line-height:1.4;width:min(92vw,400px);z-index:3}
-.contact-help .close{top:9px;right:9px;width:32px;height:32px}
-.contact-help strong{display:block;font-weight:750;margin:7px 0 2px;user-select:all;-webkit-user-select:all}
-#copy-number{color:var(--blue);font-weight:750;padding:6px 0}
 </style>
 <!-- Manrope
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -226,7 +222,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button class="service" data-panel="bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v8q0 1 1 1h14q1 0 1-1v-8M12 21V8C12 3 6 1 6 5q0 3 6 3c0-5 6-7 6-3q0 3-6 3"/></svg>От 10&nbsp;000&nbsp;₽ за рекомендацию<svg class="plus" aria-hidden="true"><use href="#plus"/></svg></button>
 </div>
 <div class="actions"><button class="action primary" data-panel="message"><svg aria-hidden="true"><use href="#chat"/></svg>Написать мне</button>
-<a class="action" id="save-contact" href="./Darya-Popova.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m3-14v6m-3-3h6"/></svg>Сохранить контакт</a></div>
+<a class="action" id="save-contact" href="data:text/vcard;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOtCf0L7Qv9C+0LLQsDvQlNCw0YDRjNGPOzs7DQpGTjrQlNCw0YDRjNGPINCf0L7Qv9C+0LLQsA0KT1JHOtCh0LDQvNC+0LvQtdGCINCf0LvRjtGBDQpUSVRMRTrQkNCz0LXQvdGCINC/0L4g0L3QtdC00LLQuNC20LjQvNC+0YHRgtC4DQpURUw7VFlQRT1DRUxMOis3OTIyMTA1ODI4Nw0KVVJMOmh0dHBzOi8vdC5tZS9sZXByb3Nhcml1bW0NClVSTDpodHRwczovL21heC5ydS91L2Y5TEhvZEQwY09JdlhDckZPYnpHVHJ0aFhQOGtoUXNJUVBJVFkwUjRpNzZ6NUNsdWpYRjUtLQ0KIC03SGxJDQpVUkw6aHR0cHM6Ly93YS5tZS83OTIyMTA1ODI4Nw0KRU5EOlZDQVJEDQo=" download="Darya-Popova.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m3-14v6m-3-3h6"/></svg>Сохранить контакт</a></div>
 <nav class="networks" aria-label="Мессенджеры и соцсети">
 <a id="telegram" href="https://t.me/leprosariumm" target="_blank" rel="noopener noreferrer"><svg class="social" aria-hidden="true"><use href="#tg"/></svg><span>Telegram<sup>**</sup></span></a>
 <a id="whatsapp" href="https://wa.me/79221058287" target="_blank" rel="noopener noreferrer"><svg class="social" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp<sup>**</sup></span></a>
@@ -238,39 +234,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <dialog aria-labelledby="modal-title"><button class="close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
 <h2 id="modal-title"></h2><div id="body"></div></dialog>
-<aside class="contact-help" aria-live="polite" hidden>
-<button class="close" aria-label="Закрыть подсказку"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-Откройте файл Darya-Popova.vcf и выберите «Создать новый контакт»
-<strong>+7 922 105-82-87</strong><button id="copy-number">Скопировать номер</button>
-</aside>
 <div id="notice" role="status" hidden></div>
 <script>
 const $=q=>document.querySelector(q), modal=$('dialog'), body=$('#body'), notice=$('#notice')
-const help=$('.contact-help'),copyNumber=$('#copy-number')
-const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)
-if(!appleMobile){
- const cardLink=$('#save-contact')
- cardLink.download='Darya-Popova.vcf'
- cardLink.href='data:text/vcard;charset=utf-8;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOtCf0L7Qv9C+0LLQsDvQlNCw0YDRjNGPOzs7DQpGTjrQlNCw0YDRjNGPINCf0L7Qv9C+0LLQsA0KT1JHOtCh0LDQvNC+0LvQtdGCINCf0LvRjtGBDQpUSVRMRTrQkNCz0LXQvdGCINC/0L4g0L3QtdC00LLQuNC20LjQvNC+0YHRgtC4DQpURUw7VFlQRT1DRUxMOis3OTIyMTA1ODI4Nw0KVVJMOmh0dHBzOi8vdC5tZS9sZXByb3Nhcml1bW0NCkVORDpWQ0FSRA0K'
-}
-let helpTimer
-function hideHelp(){clearTimeout(helpTimer);help.hidden=true}
-$('#save-contact').addEventListener('click',()=>{
- hideHelp()
- helpTimer=setTimeout(()=>{
- if(document.hidden||modal.open)return
- copyNumber.textContent='Скопировать номер'
- help.hidden=false
- },900)
-})
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hideHelp()})
-window.addEventListener('pagehide',hideHelp)
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideHelp()})
-document.addEventListener('click',e=>{if(!e.target.closest('.contact-help,#save-contact')||e.target.closest('.contact-help .close'))hideHelp()})
-copyNumber.onclick=async()=>{
- try{await navigator.clipboard.writeText('+79221058287');copyNumber.textContent='Номер скопирован'}
- catch{window.getSelection().selectAllChildren(help.querySelector('strong'));copyNumber.textContent='Скопируйте выделенный номер'}
-}
 function locationLabel(){let box=matchMedia('(max-width:860px)').matches?$('.heading'):$('.photo');if(!box.contains($('.place')))box.append($('.place'))}
 locationLabel()
 window.addEventListener('resize',locationLabel)
